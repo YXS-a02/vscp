@@ -17,6 +17,10 @@ export function activate(context: vscode.ExtensionContext) {
 		// 你在这里编写的代码将在每次执行命令时运行
 		// 向用户显示一个消息框
 		vscode.window.showInformationMessage('Hello World from YVSCP!');
+		
+	});
+	const a= vscode.commands.registerCommand('vscp.about', () => {
+		vscode.window.showInformationMessage('a');
 	});
 
 	context.subscriptions.push(disposable);
