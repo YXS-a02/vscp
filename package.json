@@ -21,7 +21,18 @@
         "command": "vscp.about",
         "title": "about"
       }
-    ]
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "YVSCP",
+      "properties": {
+        "yxs.cpPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the CP executable"
+        }
+      }
+    }
   },
   "scripts": {
     "vscode:prepublish": "pnpm run compile",

@@ -51,12 +51,20 @@ function activate(context) {
         // 你在这里编写的代码将在每次执行命令时运行
         // 向用户显示一个消息框
         vscode.window.showInformationMessage('Hello World from YVSCP!');
+        vscode.window.showInputBox({ prompt: '请输入内容' }).then(value => {
+            if (value) {
+                vscode.window.showInformationMessage(`你输入了: ${value}`);
+            }
+            else {
+                vscode.window.showInformationMessage('你没有输入任何内容');
+            }
+        });
     });
     const a = vscode.commands.registerCommand('vscp.about', () => {
         vscode.window.showInformationMessage('a');
     });
     context.subscriptions.push(disposable);
 }
-// This method is called when your extension is deactivated
+// 当你的扩展被停用时，会调用此方法
 function deactivate() { }
 //# sourceMappingURL=extension.js.map
